@@ -189,3 +189,15 @@ updateCart();
 </script>
 </body>
 </html>
+<!-- NEPZO Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const NEPZO_SUPABASE_URL = "https://cxstasphtdbxsuccmtzi.supabase.co";
+  const NEPZO_SUPABASE_PUBLISHABLE_KEY = sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0 
+  const nepzoSupabase = window.supabase.createClient(
+    NEPZO_SUPABASE_URL,
+    NEPZO_SUPABASE_PUBLISHABLE_KEY
+  );
+
+  console.log("NEPZO Supabase client initialized.");
+</script>
