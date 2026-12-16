@@ -1,1 +1,60 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEPZO Admin Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;align-items:center;
+justify-content:center;font-family:Arial,sans-serif;
+background:#102b24;padding:20px
+}
+.login{
+background:white;width:100%;max-width:390px;
+padding:35px;border-radius:15px
+}
+.logo{text-align:center;color:#14784d;font-size:35px;font-weight:bold}
+h2{text-align:center;margin-bottom:8px}
+p{text-align:center;color:#718078;font-size:14px}
+label{display:block;margin:20px 0 7px;font-size:14px}
+input{
+width:100%;padding:13px;border:1px solid #ddd;
+border-radius:7px;font-size:15px
+}
+button{
+width:100%;padding:14px;margin-top:25px;
+background:#14784d;color:white;border:0;
+border-radius:7px;font-size:16px;cursor:pointer
+}
+#message{color:#c0392b;text-align:center}
+</style>
+</head>
+<body>
+<div class="login">
+<div class="logo">NEPZO.</div>
+<h2>Admin Login</h2>
+<p>Marketplace Management Portal</p>
+
+<form id="loginForm">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter admin email" required>
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password" required>
+
+<button type="submit">Sign In</button>
+<p id="message"></p>
+</form>
+</div>
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Authentication is not configured yet. Please connect a secure login service.";
+});
+</script>
+</body>
+</html>
