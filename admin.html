@@ -1,1 +1,115 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEPZO Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#182230}
+.sidebar{width:235px;background:#102b24;color:white;position:fixed;top:0;bottom:0;padding:25px 18px}
+.logo{font-size:27px;font-weight:bold;color:#62e6a4;margin-bottom:35px}
+.sidebar a{display:block;color:#dce9e3;text-decoration:none;padding:14px 12px;border-radius:8px;margin:5px 0}
+.sidebar a:hover,.sidebar a.active{background:#245443;color:white}
+.main{margin-left:235px;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0 0 8px}
+.muted{color:#738078;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.card,.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #14251a0a}
+.card h3{font-size:14px;color:#68756e;margin:0 0 14px}
+.number{font-size:28px;font-weight:bold}
+.green{color:#13834e}
+.panels{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.panel h2{font-size:18px;margin-top:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #edf0ee;font-size:13px}
+th{color:#718078}
+.status{background:#e4f6eb;color:#16824b;padding:5px 9px;border-radius:20px}
+button{background:#14784d;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
+button:hover{background:#0e603c}
+.menu{display:none}
+@media(max-width:850px){
+.sidebar{width:100%;height:auto;position:relative;padding:15px}
+.logo{margin-bottom:10px}
+.sidebar nav{display:flex;overflow:auto;gap:5px}
+.sidebar a{white-space:nowrap;padding:10px}
+.main{margin-left:0;padding:18px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.panels{grid-template-columns:1fr}
+}
+@media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.number{font-size:22px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">NEPZO.</div>
+<nav>
+<a class="active" href="#overview">🏠 Overview</a>
+<a href="#orders">📦 Orders</a>
+<a href="#products">🛍️ Products</a>
+<a href="#sellers">🏪 Sellers</a>
+<a href="#customers">👥 Customers</a>
+<a href="#delivery">🚚 Delivery</a>
+<a href="#payments">💳 Payments</a>
+<a href="#reports">📊 Reports</a>
+<a href="#settings">⚙️ Settings</a>
+</nav>
+</aside>
+<main class="main" id="overview">
+<div class="top">
+<div>
+<h1>Admin Dashboard</h1>
+<p class="muted">Welcome to NEPZO Marketplace Management</p>
+</div>
+<button onclick="alert('NEPZO Admin Dashboard')">Admin Panel</button>
+</div>
+<section class="cards">
+<div class="card"><h3>Total Sales</h3><div class="number">Rs. 0</div><p class="muted">No sales recorded</p></div>
+<div class="card"><h3>Total Orders</h3><div class="number">0</div><p class="muted">Orders received</p></div>
+<div class="card"><h3>Total Sellers</h3><div class="number">0</div><p class="muted">Registered sellers</p></div>
+<div class="card"><h3>Total Customers</h3><div class="number">0</div><p class="muted">Registered customers</p></div>
+</section>
+<section class="panels">
+<div class="panel" id="orders">
+<h2>Recent Orders</h2>
+<table>
+<thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody><tr><td colspan="4">No orders yet. Orders will appear here.</td></tr></tbody>
+</table>
+</div>
+<div class="panel" id="sellers">
+<h2>Seller Management</h2>
+<p class="muted">Manage and approve marketplace sellers.</p>
+<p>Pending approvals: <strong>0</strong></p>
+<button onclick="alert('Seller management setup is pending.')">Manage Sellers</button>
+</div>
+</section>
+<section class="panel" id="products" style="margin-top:18px">
+<h2>Product Management</h2>
+<p class="muted">Your product inventory will be managed here.</p>
+<button onclick="alert('Product management setup is pending.')">Add Product</button>
+</section>
+<section class="panel" id="customers" style="margin-top:18px">
+<h2>Customer Management</h2>
+<p class="muted">Customer records will appear here.</p>
+</section>
+<section class="panel" id="delivery" style="margin-top:18px">
+<h2>Delivery Management</h2>
+<p class="muted">Manage delivery partners and shipments.</p>
+</section>
+<section class="panel" id="payments" style="margin-top:18px">
+<h2>Payments & Commissions</h2>
+<p class="muted">Payment and commission management.</p>
+</section>
+<section class="panel" id="reports" style="margin-top:18px">
+<h2>Reports & Analytics</h2>
+<p class="muted">Sales and marketplace reports.</p>
+</section>
+<section class="panel" id="settings" style="margin-top:18px">
+<h2>Settings</h2>
+<p class="muted">Marketplace configuration.</p>
+</section>
+</main>
+</body>
+</html>
