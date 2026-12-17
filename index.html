@@ -436,15 +436,17 @@ function openCheckout(){
 // --------------------------------------------------
 async function loadProducts(){
   try{
-    const {data,error}=await db
-      .from("products")
-      .select("id,name,category,price,image_url,active")
-      .eq("active",true)
-      .order("id");
+ 
+const {data,error}=await db
+    .from("products")
+    .select("id,name,category,price,image_url,status")
+    .eq("status","active")
+    .order("id");
 
-    if(error) throw error;
+if(error) throw error;
 
-    if(data && data.length){
+if(data && data.length){
+  
       products=data.map(p=>({...p,price:Number(p.price)}));
       databaseReady=true;
       console.log("NEPZO products loaded from database.");
