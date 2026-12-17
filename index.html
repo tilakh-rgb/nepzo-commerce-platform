@@ -1,19 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F97316">
+<meta name="theme-color" content="#0C831F">
 <title>NEPZO — Online Shopping Nepal</title>
 <meta name="description" content="Shop groceries, electronics, fashion and everyday essentials with NEPZO Nepal.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --orange:#F97316;
-  --orange-dark:#EA580C;
-  --orange-light:#FFF1E6;
+  --orange:#0C831F;
+  --orange-dark:#086B1A;
+  --orange-light:#E8F5E9;
   --ink:#202124;
   --muted:#6B7280;
   --bg:#F7F8FA;
@@ -27,14 +26,14 @@ html{scroll-behavior:smooth;scroll-padding-top:145px}
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FDBA74;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #A5D6A7;outline-offset:3px}
 a{color:inherit}
 img{max-width:100%}
 .hidden{display:none!important}
 
 /* HEADER */
 .top-strip{
-  background:#FFF1E6;color:#9A3412;text-align:center;
+  background:#E8F5E9;color:#086B1A;text-align:center;
   padding:8px 12px;font-size:12px;font-weight:700;
 }
 header{
@@ -91,20 +90,20 @@ main{max-width:1400px;margin:auto;padding:24px}
 }
 .location-note strong{color:var(--orange)}
 .hero{
-  background:linear-gradient(110deg,#FFF0E2,#FFE1C4);
+  background:linear-gradient(110deg,#E8F5E9,#C8E6C9);
   border-radius:20px;padding:35px 42px;min-height:260px;
   display:flex;justify-content:space-between;align-items:center;
   gap:20px;overflow:hidden;position:relative;
 }
 .hero-copy{max-width:620px;position:relative;z-index:1}
 .eyebrow{
-  display:inline-block;background:white;color:#C2410C;
+  display:inline-block;background:white;color:#086B1A;
   border-radius:20px;padding:7px 12px;font-size:11px;
   font-weight:800;letter-spacing:1px;
 }
 .hero h1{font-size:clamp(33px,4vw,55px);line-height:1.08;letter-spacing:-1.5px;margin:17px 0 12px}
 .hero h1 span{color:var(--orange)}
-.hero p{font-size:15px;color:#5D5148;line-height:1.7;max-width:470px}
+.hero p{font-size:15px;color:#405344;line-height:1.7;max-width:470px}
 .primary{
   border:0;background:var(--orange);color:white;border-radius:10px;
   padding:13px 19px;font-weight:800;
@@ -150,7 +149,7 @@ main{max-width:1400px;margin:auto;padding:24px}
 .category-card.active{background:var(--orange-light)}
 .category-icon{
   margin:0 auto 12px;width:66px;height:66px;border-radius:50%;
-  background:#FFF1E6;display:grid;place-items:center;font-size:32px;
+  background:#E8F5E9;display:grid;place-items:center;font-size:32px;
 }
 .category-card strong{font-size:13px}
 
@@ -167,7 +166,7 @@ main{max-width:1400px;margin:auto;padding:24px}
   margin-top:12px;background:white;border:0;border-radius:7px;
   padding:8px 11px;font-size:12px;font-weight:800;
 }
-.promo-one{background:#FFF0E3;color:#9A3412}
+.promo-one{background:#E8F5E9;color:#086B1A}
 .promo-two{background:#E9F7EC;color:#166534}
 .promo-three{background:#EAF1FF;color:#1D4ED8}
 
@@ -216,7 +215,7 @@ main{max-width:1400px;margin:auto;padding:24px}
 }
 .product-price{font-size:16px;font-weight:900;white-space:nowrap}
 .add-btn{
-  border:1px solid var(--orange);background:#FFF7F0;color:#C2410C;
+  border:1px solid var(--orange);background:#E8F5E9;color:#086B1A;
   border-radius:8px;padding:8px 11px;font-size:12px;font-weight:900;
 }
 .add-btn:hover{background:var(--orange);color:white}
@@ -252,7 +251,7 @@ main{max-width:1400px;margin:auto;padding:24px}
 .cart-row-price{font-weight:800;font-size:14px;margin-top:7px}
 .quantity{display:flex;align-items:center;gap:10px}
 .quantity button{
-  border:1px solid #FED7AA;background:#FFF7ED;color:#C2410C;
+  border:1px solid #A5D6A7;background:#E8F5E9;color:#086B1A;
   border-radius:7px;width:30px;height:30px;font-weight:900;
 }
 .drawer-bottom{padding:18px;border-top:1px solid var(--border);background:white}
@@ -296,7 +295,7 @@ footer{background:#202124;color:#D1D5DB;margin-top:50px}
 .footer-main p{font-size:13px;line-height:1.8;margin-top:12px;max-width:390px}
 .footer-col h3{color:white;font-size:14px;margin-bottom:13px}
 .footer-col a{display:block;text-decoration:none;font-size:12px;margin:11px 0;color:#D1D5DB}
-.footer-col a:hover{color:#FDBA74}
+.footer-col a:hover{color:#A5D6A7}
 .footer-bottom{
   border-top:1px solid #ffffff1b;text-align:center;padding:18px;
   font-size:11px;color:#9CA3AF;
@@ -361,7 +360,7 @@ footer{background:#202124;color:#D1D5DB;margin-top:50px}
 </head>
 
 <body>
-<div class="top-strip">🧡 NEPZO — Your everyday shopping destination in Nepal</div>
+<div class="top-strip">💚 NEPZO — Your everyday shopping destination in Nepal</div>
 
 <header>
   <div class="header-main">
@@ -569,20 +568,13 @@ footer{background:#202124;color:#D1D5DB;margin-top:50px}
 
 <script>
 // --------------------------------------------------
-// NEPZO SUPABASE CONFIGURATION
-// Keep the existing project and publishable key.
-// Never put a Supabase service-role key in website code.
+// EXISTING NEPZO SUPABASE CONFIGURATION — PRESERVED
 // --------------------------------------------------
 const SUPABASE_URL = "https://cxstasphtdbxsuccmtzi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-// Fallback examples appear only if the database returns no usable products.
-// They cannot be used to place a real order.
 const demoProducts = [
   {id:"demo-1",name:"Fresh Apples",price:120,category:"Groceries",emoji:"🍎"},
   {id:"demo-2",name:"Fresh Vegetables",price:90,category:"Groceries",emoji:"🥦"},
@@ -594,113 +586,90 @@ const demoProducts = [
   {id:"demo-8",name:"Travel Backpack",price:1899,category:"Lifestyle",emoji:"🎒"}
 ];
 
-let products = [];
-let cart = [];
-let currentCategory = "All";
-let databaseReady = false;
-let usingDemoProducts = false;
+let products=[];
+let cart=[];
+let currentCategory="All";
+let databaseReady=false;
+let usingDemoProducts=false;
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function formatPrice(value){
-  const amount = Number(value);
-  return "Rs. " + (Number.isFinite(amount) ? amount : 0).toLocaleString("en-IN");
+  const amount=Number(value);
+  return "Rs. "+(Number.isFinite(amount)?amount:0).toLocaleString("en-IN");
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#039;"
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
 
 function normaliseCategory(value){
-  const text = String(value || "").trim().toLowerCase();
-  const categories = {
+  const text=String(value||"").trim().toLowerCase();
+  const categories={
     grocery:"Groceries",groceries:"Groceries",food:"Groceries",
     electronics:"Electronics",electronic:"Electronics",
     fashion:"Fashion",clothing:"Fashion",apparel:"Fashion",
     lifestyle:"Lifestyle",accessories:"Lifestyle",
     home:"Home","home & living":"Home","home and living":"Home"
   };
-  return categories[text] || (String(value || "").trim() || "Other");
+  return categories[text]||(String(value||"").trim()||"Other");
 }
 
 function getEmoji(category){
-  const key = normaliseCategory(category);
+  const key=normaliseCategory(category);
   return ({
     Groceries:"🥬",Electronics:"📱",Fashion:"👕",
     Lifestyle:"🎒",Home:"🏠",Other:"🛍️"
-  })[key] || "🛍️";
+  })[key]||"🛍️";
 }
 
 function saveCart(){
-  try{
-    localStorage.setItem("nepzo_cart",JSON.stringify(cart));
-  }catch(error){
-    console.warn("Could not save the cart locally.");
-  }
+  try{localStorage.setItem("nepzo_cart",JSON.stringify(cart))}
+  catch(error){console.warn("Could not save the cart locally.")}
 }
 
 function loadCart(){
   try{
-    const saved = JSON.parse(localStorage.getItem("nepzo_cart") || "[]");
+    const saved=JSON.parse(localStorage.getItem("nepzo_cart")||"[]");
     if(Array.isArray(saved)){
-      cart = saved.filter(item =>
-        item &&
-        typeof item.name === "string" &&
-        Number.isFinite(Number(item.price)) &&
-        Number(item.price) >= 0 &&
-        Number.isInteger(item.quantity) &&
-        item.quantity > 0
-      );
+      cart=saved.filter(item=>item&&typeof item.name==="string"&&
+        Number.isFinite(Number(item.price))&&Number(item.price)>=0&&
+        Number.isInteger(item.quantity)&&item.quantity>0);
     }
-  }catch(error){
-    cart = [];
-  }
+  }catch(error){cart=[]}
 }
 
 function getTotal(){
-  return cart.reduce((sum,item) =>
-    sum + Number(item.price) * item.quantity, 0
-  );
+  return cart.reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
 }
 
 function renderProducts(){
-  const search = $("search").value.trim().toLowerCase();
-
-  const filtered = products.filter(product => {
-    const name = String(product.name || "").toLowerCase();
-    const category = normaliseCategory(product.category).toLowerCase();
-    const matchesCategory =
-      currentCategory === "All" ||
-      category === currentCategory.toLowerCase();
-    const matchesSearch = name.includes(search) ||
-      category.includes(search);
-    return matchesCategory && matchesSearch;
+  const search=$("search").value.trim().toLowerCase();
+  const filtered=products.filter(product=>{
+    const name=String(product.name||"").toLowerCase();
+    const category=normaliseCategory(product.category).toLowerCase();
+    const matchesCategory=currentCategory==="All"||category===currentCategory.toLowerCase();
+    return matchesCategory&&(name.includes(search)||category.includes(search));
   });
 
-  const list = $("productList");
-
+  const list=$("productList");
   if(!filtered.length){
-    list.innerHTML = '<p class="empty">No products found. Try another search or category.</p>';
+    list.innerHTML='<p class="empty">No products found. Try another search or category.</p>';
     return;
   }
 
-  list.innerHTML = filtered.map(product => {
-    const image = product.image_url;
-    const safeImage = typeof image === "string" &&
-      /^https?:\/\//i.test(image.trim()) ? image.trim() : "";
-
+  list.innerHTML=filtered.map(product=>{
+    const image=product.image_url;
+    const safeImage=typeof image==="string"&&/^https?:\/\//i.test(image.trim())?image.trim():"";
     return `
       <article class="product">
         <div class="product-image">
           <span class="product-badge">NEPZO</span>
           ${safeImage
-            ? `<img src="${escapeHTML(safeImage)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-               <span class="product-emoji" style="display:none">${escapeHTML(product.emoji || getEmoji(product.category))}</span>`
-            : `<span class="product-emoji">${escapeHTML(product.emoji || getEmoji(product.category))}</span>`
-          }
+            ?`<img src="${escapeHTML(safeImage)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="product-emoji" style="display:none">${escapeHTML(product.emoji||getEmoji(product.category))}</span>`
+            :`<span class="product-emoji">${escapeHTML(product.emoji||getEmoji(product.category))}</span>`}
         </div>
         <div class="product-info">
           <div class="product-category">${escapeHTML(normaliseCategory(product.category))}</div>
@@ -711,112 +680,90 @@ function renderProducts(){
             <button class="add-btn" onclick="addToCart('${escapeHTML(String(product.id))}')">ADD +</button>
           </div>
         </div>
-      </article>
-    `;
+      </article>`;
   }).join("");
 }
 
 function filterProducts(category,button){
-  currentCategory = category;
-
-  document.querySelectorAll("[data-category]").forEach(element => {
-    element.classList.toggle(
-      "active",
-      element.dataset.category === category
-    );
+  currentCategory=category;
+  document.querySelectorAll("[data-category]").forEach(element=>{
+    element.classList.toggle("active",element.dataset.category===category);
   });
-
   renderProducts();
-
-  if(button && button.closest(".promo-grid")){
+  if(button&&button.closest(".promo-grid")){
     $("products").scrollIntoView({behavior:"smooth"});
   }
 }
 
 function resetFilters(){
-  $("search").value = "";
-  currentCategory = "All";
-  document.querySelectorAll("[data-category]").forEach(element => {
-    element.classList.toggle("active",element.dataset.category === "All");
+  $("search").value="";
+  currentCategory="All";
+  document.querySelectorAll("[data-category]").forEach(element=>{
+    element.classList.toggle("active",element.dataset.category==="All");
   });
   renderProducts();
 }
 
 function addToCart(id){
-  const product = products.find(item => String(item.id) === String(id));
-  if(!product) return;
-
-  const existing = cart.find(item => String(item.id) === String(id));
-
-  if(existing){
-    existing.quantity++;
-  }else{
+  const product=products.find(item=>String(item.id)===String(id));
+  if(!product)return;
+  const existing=cart.find(item=>String(item.id)===String(id));
+  if(existing){existing.quantity++}
+  else{
     cart.push({
-      id:product.id,
-      name:product.name,
-      price:Number(product.price),
-      category:normaliseCategory(product.category),
-      quantity:1
+      id:product.id,name:product.name,price:Number(product.price),
+      category:normaliseCategory(product.category),quantity:1
     });
   }
-
   updateCart();
   toggleCart(true);
 }
 
 function changeQuantity(id,amount){
-  const item = cart.find(product => String(product.id) === String(id));
-  if(!item) return;
-
-  item.quantity += amount;
-  if(item.quantity <= 0){
-    removeItem(id);
-  }else{
-    updateCart();
-  }
+  const item=cart.find(product=>String(product.id)===String(id));
+  if(!item)return;
+  item.quantity+=amount;
+  if(item.quantity<=0)removeItem(id);
+  else updateCart();
 }
 
 function removeItem(id){
-  cart = cart.filter(item => String(item.id) !== String(id));
+  cart=cart.filter(item=>String(item.id)!==String(id));
   updateCart();
 }
 
 function updateCart(){
-  const count = cart.reduce((sum,item) => sum + item.quantity,0);
-  $("cartCount").textContent = count;
-
-  $("cartItems").innerHTML = cart.length ? cart.map(item => `
+  const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+  $("cartCount").textContent=count;
+  $("cartItems").innerHTML=cart.length?cart.map(item=>`
     <div class="cart-row">
       <div>
         <strong>${escapeHTML(item.name)}</strong>
-        <small>${escapeHTML(item.category || "Product")} · ${formatPrice(item.price)} each</small>
-        <div class="cart-row-price">${formatPrice(item.price * item.quantity)}</div>
+        <small>${escapeHTML(item.category||"Product")} · ${formatPrice(item.price)} each</small>
+        <div class="cart-row-price">${formatPrice(item.price*item.quantity)}</div>
       </div>
       <div class="quantity">
         <button aria-label="Decrease quantity" onclick="changeQuantity('${escapeHTML(String(item.id))}',-1)">−</button>
         <strong>${item.quantity}</strong>
         <button aria-label="Increase quantity" onclick="changeQuantity('${escapeHTML(String(item.id))}',1)">+</button>
       </div>
-    </div>
-  `).join("") : '<p class="empty">Your cart is empty. Browse products to get started.</p>';
+    </div>`).join(""):'<p class="empty">Your cart is empty. Browse products to get started.</p>';
 
-  $("cartSubtotal").textContent = formatPrice(getTotal());
-  $("cartTotal").textContent = formatPrice(getTotal());
-  $("checkoutTotal").textContent = formatPrice(getTotal());
+  $("cartSubtotal").textContent=formatPrice(getTotal());
+  $("cartTotal").textContent=formatPrice(getTotal());
+  $("checkoutTotal").textContent=formatPrice(getTotal());
   saveCart();
 }
 
 function toggleCart(open){
-  const overlay = $("drawerOverlay");
-  const shouldOpen = typeof open === "boolean"
-    ? open : !overlay.classList.contains("open");
-
+  const overlay=$("drawerOverlay");
+  const shouldOpen=typeof open==="boolean"?open:!overlay.classList.contains("open");
   overlay.classList.toggle("open",shouldOpen);
-  document.body.style.overflow = shouldOpen ? "hidden" : "";
+  document.body.style.overflow=shouldOpen?"hidden":"";
 }
 
 function overlayClick(event){
-  if(event.target === $("drawerOverlay")) toggleCart(false);
+  if(event.target===$("drawerOverlay"))toggleCart(false);
 }
 
 function openCheckout(){
@@ -824,7 +771,6 @@ function openCheckout(){
     alert("Your cart is empty. Add products first.");
     return;
   }
-
   toggleCart(false);
   $("checkoutPanel").classList.add("open");
   $("checkoutPanel").scrollIntoView({behavior:"smooth",block:"start"});
@@ -835,146 +781,115 @@ function showAccountMessage(){
   alert("Customer login is not connected yet. We will add secure sign-in in a later NEPZO development step.");
 }
 
-// --------------------------------------------------
-// LOAD REAL PRODUCTS FROM THE EXISTING SUPABASE TABLE
-// Expected columns: id, name, category, price, image_url, status
-// --------------------------------------------------
+// Load active products from the existing Supabase products table.
 async function loadProducts(){
-  const message = $("dbMessage");
-  message.textContent = "Connecting to the NEPZO product catalogue…";
-
+  const message=$("dbMessage");
+  message.textContent="Connecting to the NEPZO product catalogue…";
   try{
-    const {data,error} = await db
-      .from("products")
+    const {data,error}=await db.from("products")
       .select("id,name,category,price,image_url,status")
-      .eq("status","active")
-      .order("id");
+      .eq("status","active").order("id");
+    if(error)throw error;
 
-    if(error) throw error;
-
-    const validProducts = (data || []).filter(product =>
-      product.id !== null &&
-      typeof product.name === "string" &&
-      product.name.trim() !== "" &&
-      Number.isFinite(Number(product.price)) &&
-      Number(product.price) >= 0
+    const validProducts=(data||[]).filter(product=>
+      product.id!==null&&typeof product.name==="string"&&product.name.trim()!==""&&
+      Number.isFinite(Number(product.price))&&Number(product.price)>=0
     );
 
     if(validProducts.length){
-      products = validProducts.map(product => ({
-        ...product,
-        price:Number(product.price),
-        category:normaliseCategory(product.category)
+      products=validProducts.map(product=>({
+        ...product,price:Number(product.price),category:normaliseCategory(product.category)
       }));
-      databaseReady = true;
-      usingDemoProducts = false;
-      message.textContent = "Showing " + products.length + " product(s) from the NEPZO database.";
+      databaseReady=true;
+      usingDemoProducts=false;
+      message.textContent="Showing "+products.length+" product(s) from the NEPZO database.";
     }else{
-      products = demoProducts;
-      databaseReady = false;
-      usingDemoProducts = true;
-      message.textContent = "No active database products found. Showing sample products for preview only.";
+      products=demoProducts;
+      databaseReady=false;
+      usingDemoProducts=true;
+      message.textContent="No active database products found. Showing sample products for preview only.";
     }
   }catch(error){
-    products = demoProducts;
-    databaseReady = false;
-    usingDemoProducts = true;
-    message.textContent = "Could not load real products. Showing preview products. Check Supabase access and table columns.";
+    products=demoProducts;
+    databaseReady=false;
+    usingDemoProducts=true;
+    message.textContent="Could not load real products. Showing preview products. Check Supabase access and table columns.";
     console.error("NEPZO product loading error:",error);
   }
-
   renderProducts();
   updateCart();
 }
 
-// --------------------------------------------------
-// ORDER SUBMISSION
-// This uses the existing orders-table field structure.
-// Verify the actual orders schema and RLS policies before
-// relying on this for production orders.
-// --------------------------------------------------
+// Test-order submission. The orders table schema and RLS must be verified
+// before using this as a production checkout.
 $("checkoutForm").addEventListener("submit",async function(event){
   event.preventDefault();
-
   if(!cart.length){
     alert("Your cart is empty.");
     return;
   }
-
-  if(!databaseReady || usingDemoProducts){
-    const status = $("orderStatus");
-    status.className = "status error";
-    status.textContent = "Checkout is disabled because the real product database is unavailable. Please try again after real products load.";
+  if(!databaseReady||usingDemoProducts){
+    const status=$("orderStatus");
+    status.className="status error";
+    status.textContent="Checkout is disabled because the real product database is unavailable. Please try again after real products load.";
     return;
   }
 
-  const customerName = $("customerName").value.trim();
-  const phone = $("phone").value.trim();
-  const address = $("address").value.trim();
-  const city = $("city").value.trim();
-  const payment = $("payment").value;
+  const customerName=$("customerName").value.trim();
+  const phone=$("phone").value.trim();
+  const address=$("address").value.trim();
+  const city=$("city").value.trim();
+  const payment=$("payment").value;
 
-  if(!customerName || !phone || !address || !city){
+  if(!customerName||!phone||!address||!city){
     alert("Please complete all required delivery details.");
     return;
   }
-
   if(!/^[0-9+\-\s()]{7,20}$/.test(phone)){
     alert("Please enter a valid phone number.");
     return;
   }
 
-  const button = $("submitOrder");
-  const status = $("orderStatus");
-  button.disabled = true;
-  button.textContent = "Submitting test order…";
-  status.className = "status";
-  status.textContent = "";
+  const button=$("submitOrder");
+  const status=$("orderStatus");
+  button.disabled=true;
+  button.textContent="Submitting test order…";
+  status.className="status";
+  status.textContent="";
 
-  const orderNumber = "NPZ-" + Date.now();
-  const order = {
-    order_number:orderNumber,
-    customer_name:customerName,
-    phone,
-    address,
-    city,
+  const orderNumber="NPZ-"+Date.now();
+  const order={
+    order_number:orderNumber,customer_name:customerName,phone,address,city,
     payment_method:payment,
-    items:cart.map(item => ({
-      product_id:String(item.id),
-      name:item.name,
-      price:Number(item.price),
-      quantity:item.quantity
+    items:cart.map(item=>({
+      product_id:String(item.id),name:item.name,price:Number(item.price),quantity:item.quantity
     })),
-    total_amount:getTotal(),
-    status:"pending"
+    total_amount:getTotal(),status:"pending"
   };
 
   try{
-    const {error} = await db.from("orders").insert([order]);
-    if(error) throw error;
-
-    status.className = "status success";
-    status.textContent = "Order record submitted. Reference: " + orderNumber + ". This is a prototype: no payment was taken and delivery has not been confirmed.";
-
-    cart = [];
+    const {error}=await db.from("orders").insert([order]);
+    if(error)throw error;
+    status.className="status success";
+    status.textContent="Order record submitted. Reference: "+orderNumber+". This is a prototype: no payment was taken and delivery has not been confirmed.";
+    cart=[];
     updateCart();
     $("checkoutForm").reset();
-    button.textContent = "Test order submitted";
+    button.textContent="Test order submitted";
     toggleCart(false);
   }catch(error){
     console.error("NEPZO order submission error:",error);
-    status.className = "status error";
-    status.textContent = "Order submission failed. " + (error.message || "Check the orders table schema and access policies.");
-    button.disabled = false;
-    button.textContent = "Place test order";
+    status.className="status error";
+    status.textContent="Order submission failed. "+(error.message||"Check the orders table schema and access policies.");
+    button.disabled=false;
+    button.textContent="Place test order";
   }
 });
 
 $("search").addEventListener("input",renderProducts);
-
 loadCart();
 updateCart();
 loadProducts();
-</script> 
+</script>
 </body>
 </html>
