@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -998,6 +997,7 @@ $("checkoutForm").addEventListener("submit",async function(event){
     console.error("NEPZO order submission error:",error);
     status.className="status error";
     status.textContent="Order submission failed. "+(error.message||"Check orders table schema and access policies.");
+  }finally{
     button.disabled=false;
     button.textContent="Place test order";
   }
