@@ -3,113 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b24">
 <title>NEPZO Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#182230}
-.sidebar{width:235px;background:#102b24;color:white;position:fixed;top:0;bottom:0;padding:25px 18px}
+:root{--green:#14784d;--dark:#102b24;--pale:#e7f6ed;--bg:#f4f6fa;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#182230}
+.sidebar{width:235px;background:var(--dark);color:white;position:fixed;top:0;bottom:0;padding:25px 18px;overflow:auto}
 .logo{font-size:27px;font-weight:bold;color:#62e6a4;margin-bottom:35px}
-.sidebar a{display:block;color:#dce9e3;text-decoration:none;padding:14px 12px;border-radius:8px;margin:5px 0}
+.sidebar a{display:block;color:#dce9e3;text-decoration:none;padding:13px 12px;border-radius:8px;margin:5px 0}
 .sidebar a:hover,.sidebar a.active{background:#245443;color:white}
-.main{margin-left:235px;padding:30px}
+.main{margin-left:235px;padding:28px;max-width:1600px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0 0 8px}
-.muted{color:#738078;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
-.card,.panel{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #14251a0a}
-.card h3{font-size:14px;color:#68756e;margin:0 0 14px}
-.number{font-size:28px;font-weight:bold}
-.green{color:#13834e}
-.panels{display:grid;grid-template-columns:2fr 1fr;gap:18px}
-.panel h2{font-size:18px;margin-top:0}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #edf0ee;font-size:13px}
-th{color:#718078}
-.status{background:#e4f6eb;color:#16824b;padding:5px 9px;border-radius:20px}
-button{background:#14784d;color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer}
-button:hover{background:#0e603c}
-.menu{display:none}
-@media(max-width:850px){
-.sidebar{width:100%;height:auto;position:relative;padding:15px}
-.logo{margin-bottom:10px}
-.sidebar nav{display:flex;overflow:auto;gap:5px}
-.sidebar a{white-space:nowrap;padding:10px}
-.main{margin-left:0;padding:18px}
-.cards{grid-template-columns:repeat(2,1fr)}
-.panels{grid-template-columns:1fr}
-}
-@media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.number{font-size:22px}}
+h1{margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
+.card,.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #14251a0a}
+.card h3{font-size:13px;color:#68756e;margin:0 0 12px}.number{font-size:27px;font-weight:bold}.green-text{color:#13834e}
+button{background:var(--green);color:white;border:0;padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{background:#0e603c}button.secondary{background:#e7f6ed;color:#14784d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}
+.panels{display:grid;grid-template-columns:2fr 1fr;gap:17px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0ee;font-size:13px}th{color:#718078}
+.product-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #d8dfdb;border-radius:7px;width:100%;background:#fff}
+.product-tools input{max-width:330px}.product-table-wrap{overflow:auto}
+.product-table{min-width:700px}.thumb{width:54px;height:48px;object-fit:cover;border-radius:7px;background:#eef2ef}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px}
+.notice{padding:11px 13px;border-radius:8px;background:#eef6ff;color:#174a72;font-size:13px;margin:12px 0}
+.error{background:#fff0ef;color:#a12622}.success{background:#e8f7ed;color:#176b3b}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.modal-box{background:#fff;width:min(600px,100%);max-height:92vh;overflow:auto;padding:23px;border-radius:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field.full{grid-column:1/-1}
+.preview{width:110px;height:100px;object-fit:cover;border-radius:8px;background:#f0f2f0;display:block;margin-top:8px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.login-screen{max-width:420px;margin:8vh auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 2px 15px #0001}
+.login-screen .logo{margin-bottom:15px;color:var(--green)}
+.hidden{display:none!important}
+@media(max-width:850px){.sidebar{width:100%;height:auto;position:relative;padding:14px}.logo{margin:0 0 8px}.sidebar nav{display:flex;overflow:auto;gap:4px}.sidebar a{white-space:nowrap;padding:10px}.main{margin:0;padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}}
+@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.number{font-size:22px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
+<div id="loginScreen" class="login-screen">
+  <div class="logo">NEPZO.</div>
+  <h1>Admin login</h1>
+  <p class="muted">Sign in with your NEPZO administrator account.</p>
+  <div id="loginMessage" class="notice hidden"></div>
+  <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
+  <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+  <button id="loginButton" style="width:100%" onclick="signIn()">Sign in</button>
+  <p class="muted">Your Supabase project must have an authorized admin user and suitable Row Level Security policies.</p>
+</div>
+
+<div id="app" class="hidden">
 <aside class="sidebar">
-<div class="logo">NEPZO.</div>
-<nav>
-<a class="active" href="#overview">🏠 Overview</a>
-<a href="#orders">📦 Orders</a>
-<a href="#products">🛍️ Products</a>
-<a href="#sellers">🏪 Sellers</a>
-<a href="#customers">👥 Customers</a>
-<a href="#delivery">🚚 Delivery</a>
-<a href="#payments">💳 Payments</a>
-<a href="#reports">📊 Reports</a>
-<a href="#settings">⚙️ Settings</a>
-</nav>
+  <div class="logo">NEPZO.</div>
+  <nav>
+    <a class="active" href="#overview">🏠 Overview</a>
+    <a href="#orders">📦 Orders</a>
+    <a href="#products">🛍️ Products</a>
+    <a href="#sellers">🏪 Sellers</a>
+    <a href="#customers">👥 Customers</a>
+    <a href="#delivery">🚚 Delivery</a>
+    <a href="#payments">💳 Payments</a>
+    <a href="#reports">📊 Reports</a>
+    <a href="#settings">⚙️ Settings</a>
+  </nav>
 </aside>
 <main class="main" id="overview">
-<div class="top">
-<div>
-<h1>Admin Dashboard</h1>
-<p class="muted">Welcome to NEPZO Marketplace Management</p>
-</div>
-<button onclick="alert('NEPZO Admin Dashboard')">Admin Panel</button>
-</div>
-<section class="cards">
-<div class="card"><h3>Total Sales</h3><div class="number">Rs. 0</div><p class="muted">No sales recorded</p></div>
-<div class="card"><h3>Total Orders</h3><div class="number">0</div><p class="muted">Orders received</p></div>
-<div class="card"><h3>Total Sellers</h3><div class="number">0</div><p class="muted">Registered sellers</p></div>
-<div class="card"><h3>Total Customers</h3><div class="number">0</div><p class="muted">Registered customers</p></div>
-</section>
-<section class="panels">
-<div class="panel" id="orders">
-<h2>Recent Orders</h2>
-<table>
-<thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
-<tbody><tr><td colspan="4">No orders yet. Orders will appear here.</td></tr></tbody>
-</table>
-</div>
-<div class="panel" id="sellers">
-<h2>Seller Management</h2>
-<p class="muted">Manage and approve marketplace sellers.</p>
-<p>Pending approvals: <strong>0</strong></p>
-<button onclick="alert('Seller management setup is pending.')">Manage Sellers</button>
-</div>
-</section>
-<section class="panel" id="products" style="margin-top:18px">
-<h2>Product Management</h2>
-<p class="muted">Your product inventory will be managed here.</p>
-<button onclick="alert('Product management setup is pending.')">Add Product</button>
-</section>
-<section class="panel" id="customers" style="margin-top:18px">
-<h2>Customer Management</h2>
-<p class="muted">Customer records will appear here.</p>
-</section>
-<section class="panel" id="delivery" style="margin-top:18px">
-<h2>Delivery Management</h2>
-<p class="muted">Manage delivery partners and shipments.</p>
-</section>
-<section class="panel" id="payments" style="margin-top:18px">
-<h2>Payments & Commissions</h2>
-<p class="muted">Payment and commission management.</p>
-</section>
-<section class="panel" id="reports" style="margin-top:18px">
-<h2>Reports & Analytics</h2>
-<p class="muted">Sales and marketplace reports.</p>
-</section>
-<section class="panel" id="settings" style="margin-top:18px">
-<h2>Settings</h2>
-<p class="muted">Marketplace configuration.</p>
-</section>
+  <div class="top">
+    <div><h1>Admin Dashboard</h1><p class="muted">Manage your NEPZO marketplace and product catalogue.</p></div>
+    <div><span id="adminEmail" class="muted"></span> <button class="secondary" onclick="signOut()">Sign out</button></div>
+  </div>
+  <div id="appMessage" class="notice hidden"></div>
+  <section class="cards">
+    <div class="card"><h3>Products in database</h3><div class="number green-text" id="productCount">—</div><p class="muted">Supabase product records</p></div>
+    <div class="card"><h3>Categories</h3><div class="number" id="categoryCount">—</div><p class="muted">Available categories</p></div>
+    <div class="card"><h3>Storage</h3><div class="number" style="font-size:18px">Product images</div><p class="muted">Supabase Storage bucket</p></div>
+    <div class="card"><h3>Store status</h3><div class="number" style="font-size:18px">Connected</div><p class="muted">Admin session active</p></div>
+  </section>
+  <section class="panels">
+    <div class="panel" id="orders"><h2>Recent Orders</h2><p class="muted">Order management is not connected in this admin file yet.</p></div>
+    <div class="panel" id="sellers"><h2>Seller Management</h2><p class="muted">Seller management setup is pending.</p></div>
+  </section>
+  <section class="panel" id="products" style="margin-top:18px">
+    <div class="top"><div><h2>Product Management</h2><p class="muted">Add products, edit names and prices, replace photos, or remove database products.</p></div><button onclick="openProductModal()">＋ Add Product</button></div>
+    <div class="notice">This manager edits records in your Supabase <b>products</b> table. Products hard-coded in the customer page's starter catalogue must first be added to Supabase before they can be edited here.</div>
+    <div class="product-tools"><input id="productSearch" placeholder="Search product name..." oninput="renderProductTable()"><select id="categoryFilter" onchange="renderProductTable()" style="max-width:240px"><option value="">All categories</option></select><button class="secondary" onclick="loadDashboard()">↻ Refresh</button></div>
+    <div class="product-table-wrap"><table class="product-table"><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading products...</td></tr></tbody></table></div>
+  </section>
+  <section class="panel" id="customers" style="margin-top:18px"><h2>Customer Management</h2><p class="muted">Customer records are not connected in this admin file yet.</p></section>
+  <section class="panel" id="delivery" style="margin-top:18px"><h2>Delivery Management</h2><p class="muted">Delivery partner and shipment management is not connected yet.</p></section>
+  <section class="panel" id="payments" style="margin-top:18px"><h2>Payments & Commissions</h2><p class="muted">Payment and commission management is not connected yet.</p></section>
+  <section class="panel" id="reports" style="margin-top:18px"><h2>Reports & Analytics</h2><p class="muted">Sales reporting will be connected when orders are stored in Supabase.</p></section>
+  <section class="panel" id="settings" style="margin-top:18px"><h2>Settings</h2><p class="muted">Product image uploads use the public Supabase Storage bucket named <b>product-images</b>.</p></section>
 </main>
+</div>
+
+<div class="modal" id="productModal">
+ <div class="modal-box">
+  <div class="top"><h2 id="modalTitle">Add product</h2><button class="secondary" onclick="closeProductModal()">✕</button></div>
+  <div id="formMessage" class="notice hidden"></div>
+  <form id="productForm" onsubmit="saveProduct(event)">
+   <input type="hidden" id="productId">
+   <div class="form-grid">
+    <div class="field full"><label for="productName">Product name *</label><input id="productName" required maxlength="150" placeholder="e.g. Fresh Red Apples"></div>
+    <div class="field"><label for="productPrice">Price (NPR) *</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="120"></div>
+    <div class="field"><label for="productStock">Stock quantity</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
+    <div class="field full"><label for="productCategory">Category *</label><select id="productCategory" required><option value="">Choose category</option></select></div>
+    <div class="field full"><label for="productDescription">Description</label><textarea id="productDescription" rows="3" placeholder="Product details (optional)"></textarea></div>
+    <div class="field full"><label for="productImageFile">Upload product photo</label><input id="productImageFile" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">JPG, PNG or WebP. Upload requires a public Supabase Storage bucket named product-images.</small><img id="imagePreview" class="preview hidden" alt="Product preview"></div>
+    <div class="field full"><label for="productImageUrl">Or paste image URL</label><input id="productImageUrl" type="url" placeholder="https://example.com/product-photo.jpg"></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="secondary" onclick="closeProductModal()">Cancel</button><button id="saveButton" type="submit">Save product</button></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const SUPABASE_URL="https://cxstasphtdbxsuccmtzi.supabase.co";
+const SUPABASE_KEY="sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0";
+const STORAGE_BUCKET="product-images";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let products=[],categories=[],currentUser=null,editingProduct=null;
+const $=id=>document.getElementById(id);
+const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN");
+function showMessage(id,msg,type="notice"){const node=$(id);node.textContent=msg;node.className="notice "+(type==="error"?"error":type==="success"?"success":"");node.classList.remove("hidden");}
+function hideMessage(id){$(id).classList.add("hidden");}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function checkSession(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error){showMessage("loginMessage",error.message,"error");return;}
+ if(session){currentUser=session.user;showApp();}else{$("loginScreen").classList.remove("hidden");$("app").classList.add("hidden");}
+}
+async function signIn(){
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!email||!password){showMessage("loginMessage","Enter your admin email and password.","error");return;}
+ $("loginButton").disabled=true;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("loginButton").disabled=false;
+ if(error){showMessage("loginMessage",error.message,"error");return;}
+ currentUser=data.user;showApp();
+}
+async function signOut(){await db.auth.signOut();currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
+function showApp(){
+ $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+ $("adminEmail").textContent=currentUser?.email||"";
+ loadDashboard();
+}
+async function loadDashboard(){
+ showMessage("appMessage","Loading products and categories...");
+ try{
+  const [pr,cr]=await Promise.all([
+   db.from("products").select("id,name,description,price_npr,stock_quantity,image_url,category_id").order("id",{ascending:false}),
+   db.from("categories").select("id,name").order("name")
+  ]);
+  if(pr.error)throw pr.error;if(cr.error)throw cr.error;
+  products=pr.data||[];categories=cr.data||[];
+  $("productCount").textContent=products.length;$("categoryCount").textContent=categories.length;
+  fillCategoryControls();renderProductTable();hideMessage("appMessage");
+ }catch(err){showMessage("appMessage","Could not load database records: "+err.message,"error");$("productRows").innerHTML='<tr><td colspan="6">Unable to load products. Check your Supabase table permissions and RLS policies.</td></tr>';}
+}
+function fillCategoryControls(){
+ const filter=$("categoryFilter"),form=$("productCategory");
+ const oldFilter=filter.value,oldForm=form.value;
+ filter.innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+ form.innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
+ filter.value=oldFilter;form.value=oldForm;
+}
+function renderProductTable(){
+ const q=$("productSearch").value.toLowerCase().trim(),cat=$("categoryFilter").value;
+ const rows=products.filter(p=>(!cat||String(p.category_id)===cat)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));
+ $("productRows").innerHTML=rows.length?rows.map(p=>{
+  const category=categories.find(c=>String(c.id)===String(p.category_id))?.name||"Unassigned";
+  return `<tr><td><img class="thumb" src="${escapeHtml(p.image_url||"https://placehold.co/100x90/eaf7ec/14784d?text=NEPZO")}" alt="" onerror="this.src='https://placehold.co/100x90/eaf7ec/14784d?text=Photo'"></td><td><b>${escapeHtml(p.name)}</b></td><td>${escapeHtml(category)}</td><td>${money(p.price_npr)}</td><td>${Number(p.stock_quantity||0)}</td><td><div class="actions"><button onclick="editProduct('${escapeHtml(p.id)}')">Edit</button><button class="danger" onclick="deleteProduct('${escapeHtml(p.id)}')">Delete</button></div></td></tr>`;
+ }).join(""):'<tr><td colspan="6">No matching products found.</td></tr>';
+}
+function openProductModal(){
+ editingProduct=null;$("productForm").reset();$("productId").value="";$("productStock").value="0";
+ $("modalTitle").textContent="Add product";$("saveButton").textContent="Save product";
+ $("imagePreview").classList.add("hidden");hideMessage("formMessage");$("productModal").classList.add("open");
+}
+function closeProductModal(){$("productModal").classList.remove("open");}
+function editProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ editingProduct=p;$("productId").value=p.id;$("productName").value=p.name||"";
+ $("productPrice").value=p.price_npr??"";$("productStock").value=p.stock_quantity??0;
+ $("productCategory").value=p.category_id??"";$("productDescription").value=p.description||"";
+ $("productImageUrl").value=p.image_url||"";$("productImageFile").value="";
+ if(p.image_url){$("imagePreview").src=p.image_url;$("imagePreview").classList.remove("hidden");}else{$("imagePreview").classList.add("hidden");}
+ $("modalTitle").textContent="Edit product";$("saveButton").textContent="Update product";hideMessage("formMessage");$("productModal").classList.add("open");
+}
+$("productImageFile").addEventListener("change",()=>{
+ const file=$("productImageFile").files[0];if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){showMessage("formMessage","Choose a JPG, PNG or WebP image.","error");$("productImageFile").value="";return;}
+ if(file.size>5*1024*1024){showMessage("formMessage","Image must be 5 MB or smaller.","error");$("productImageFile").value="";return;}
+ $("imagePreview").src=URL.createObjectURL(file);$("imagePreview").classList.remove("hidden");
+});
+async function uploadProductImage(file){
+ const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const path=`products/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+ const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw new Error("Image upload failed: "+error.message+" (check that the public product-images bucket exists and upload policy is set).");
+ const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+ return data.publicUrl;
+}
+async function saveProduct(event){
+ event.preventDefault();
+ const name=$("productName").value.trim(),price=Number($("productPrice").value),stock=Number($("productStock").value||0),categoryId=$("productCategory").value;
+ if(!name||!categoryId||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){showMessage("formMessage","Enter a valid name, category, price and stock quantity.","error");return;}
+ const button=$("saveButton");button.disabled=true;button.textContent="Saving...";
+ try{
+  let imageUrl=$("productImageUrl").value.trim()||(editingProduct?.image_url||"");
+  const file=$("productImageFile").files[0];if(file)imageUrl=await uploadProductImage(file);
+  const payload={name,description:$("productDescription").value.trim(),price_npr:price,stock_quantity:stock,category_id:categoryId,image_url:imageUrl||null};
+  let result;
+  if(editingProduct)result=await db.from("products").update(payload).eq("id",editingProduct.id);
+  else result=await db.from("products").insert(payload);
+  if(result.error)throw result.error;
+  closeProductModal();showMessage("appMessage",editingProduct?"Product updated successfully.":"Product added successfully.","success");await loadDashboard();
+ }catch(err){showMessage("formMessage",err.message,"error");}
+ finally{button.disabled=false;button.textContent=editingProduct?"Update product":"Save product";}
+}
+async function deleteProduct(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p||!confirm(`Delete "${p.name}" from the database? This cannot be undone.`))return;
+ const {error}=await db.from("products").delete().eq("id",p.id);
+ if(error){showMessage("appMessage","Delete failed: "+error.message,"error");return;}
+ showMessage("appMessage","Product deleted.","success");await loadDashboard();
+}
+db.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!currentUser){currentUser=session.user;showApp();}else if(!session&&currentUser){currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}});
+checkSession();
+</script>
 </body>
 </html>
