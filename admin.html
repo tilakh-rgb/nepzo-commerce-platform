@@ -2,236 +2,182 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b24">
-<title>NEPZO Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b26">
+<title>NEPZO | Admin Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
-:root{--green:#14784d;--dark:#102b24;--pale:#e7f6ed;--bg:#f4f6fa;--muted:#718078}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#182230}
-.sidebar{width:235px;background:var(--dark);color:white;position:fixed;top:0;bottom:0;padding:25px 18px;overflow:auto}
-.logo{font-size:27px;font-weight:bold;color:#62e6a4;margin-bottom:35px}
-.sidebar a{display:block;color:#dce9e3;text-decoration:none;padding:13px 12px;border-radius:8px;margin:5px 0}
-.sidebar a:hover,.sidebar a.active{background:#245443;color:white}
-.main{margin-left:235px;padding:28px;max-width:1600px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}
-.muted{color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
-.card,.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px #14251a0a}
-.card h3{font-size:13px;color:#68756e;margin:0 0 12px}.number{font-size:27px;font-weight:bold}.green-text{color:#13834e}
-button{background:var(--green);color:white;border:0;padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:bold}
-button:hover{background:#0e603c}button.secondary{background:#e7f6ed;color:#14784d}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}
-.panels{display:grid;grid-template-columns:2fr 1fr;gap:17px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0ee;font-size:13px}th{color:#718078}
-.product-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
-input,select,textarea{font:inherit;padding:11px;border:1px solid #d8dfdb;border-radius:7px;width:100%;background:#fff}
-.product-tools input{max-width:330px}.product-table-wrap{overflow:auto}
-.product-table{min-width:700px}.thumb{width:54px;height:48px;object-fit:cover;border-radius:7px;background:#eef2ef}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:12px}
-.notice{padding:11px 13px;border-radius:8px;background:#eef6ff;color:#174a72;font-size:13px;margin:12px 0}
-.error{background:#fff0ef;color:#a12622}.success{background:#e8f7ed;color:#176b3b}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}.modal-box{background:#fff;width:min(600px,100%);max-height:92vh;overflow:auto;padding:23px;border-radius:14px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field.full{grid-column:1/-1}
-.preview{width:110px;height:100px;object-fit:cover;border-radius:8px;background:#f0f2f0;display:block;margin-top:8px}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.login-screen{max-width:420px;margin:8vh auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 2px 15px #0001}
-.login-screen .logo{margin-bottom:15px;color:var(--green)}
-.hidden{display:none!important}
-@media(max-width:850px){.sidebar{width:100%;height:auto;position:relative;padding:14px}.logo{margin:0 0 8px}.sidebar nav{display:flex;overflow:auto;gap:4px}.sidebar a{white-space:nowrap;padding:10px}.main{margin:0;padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}}
-@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.number{font-size:22px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+:root{--forest:#102b26;--forest2:#173d33;--emerald:#087f5b;--emerald2:#0a966b;--lime:#b8f36b;--mint:#e8f5ef;--bg:#f3f6f8;--ink:#172b3a;--muted:#718096;--line:#e5ece9;--white:#fff;--red:#c0392b;--amber:#b7791f;--shadow:0 10px 30px #102b2609}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;font-weight:650;border-radius:10px;padding:10px 14px;background:var(--emerald);color:#fff;transition:.18s}button:hover{background:#066c4e;transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn-light{background:var(--mint);color:var(--emerald);box-shadow:none}.btn-light:hover{background:#d9eee2}.btn-dark{background:var(--forest2)}.btn-danger{background:#b42318}.btn-danger:hover{background:#8f1c14}.btn-small{padding:7px 10px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid #d9e4df;background:#fff;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--emerald2);box-shadow:0 0 0 3px #0a966b18}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.5}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:800;color:#80928a}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#d8f1e3,transparent 35%),linear-gradient(135deg,#f4f8f5,#edf2f5)}
+.login-card{width:min(430px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 24px 70px #102b2618}.brand{font-weight:950;letter-spacing:-1.5px;font-size:30px;color:var(--emerald)}.brand span{color:#9adf5d}.login-card h1{font-size:25px;margin:24px 0 6px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px;color:#43574e}
+.sidebar{position:fixed;inset:0 auto 0 0;width:252px;padding:25px 17px;background:linear-gradient(180deg,var(--forest),#153a31);color:#fff;display:flex;flex-direction:column;z-index:10;box-shadow:8px 0 30px #102b2610}
+.sidebar .brand{color:#fff;font-size:29px;padding:0 12px 27px}.sidebar .brand span{color:var(--lime)}
+.nav-label{font-size:10px;letter-spacing:.13em;color:#7fa496;font-weight:800;padding:14px 13px 7px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:3px 0;color:#d3e5dd;text-decoration:none;border-radius:11px;font-size:13px;font-weight:650;transition:.18s}
+.nav a:hover,.nav a.active{background:#ffffff19;color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--lime)}.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding:14px 12px;border-top:1px solid #ffffff18;color:#a9c4b8;font-size:11px;line-height:1.6}
+.main{margin-left:252px;padding:30px 34px 55px;max-width:1800px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.page-title h1{font-size:27px;letter-spacing:-.8px;margin:0 0 5px}.top-actions{display:flex;align-items:center;gap:10px}.user-chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:#52645c}
+.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:5px 0 18px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.3px}.section-head p{margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:19px 20px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:#eaf6ee;right:-30px;top:-35px}.stat-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center}.stat-label{font-size:12px;color:#718078;font-weight:700}.stat-value{font-size:27px;font-weight:850;letter-spacing:-1px;margin:14px 0 3px;position:relative;z-index:1}.stat-foot{font-size:11px;color:#87958f}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:17px;margin-bottom:18px}.panel{padding:20px}.panel h3{margin:0;font-size:15px;letter-spacing:-.2px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.chart-wrap{height:270px;position:relative}
+.notice{padding:12px 14px;border-radius:11px;background:#eef6ff;color:#174a72;font-size:12px;line-height:1.55;margin:12px 0}.notice.error{background:#fff0ef;color:#a12622}.notice.success{background:#e8f7ed;color:#176b3b}.notice.warn{background:#fff7e6;color:#8a5a08}
+.table-wrap{overflow:auto;border:1px solid #edf1ef;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 11px;border-bottom:1px solid #edf1ef;font-size:12px;white-space:nowrap}th{background:#f7faf8;color:#74867e;text-transform:uppercase;letter-spacing:.07em;font-size:10px}tbody tr:hover{background:#fbfdfb}tbody tr:last-child td{border-bottom:0}.badge{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;background:#e8f5ef;color:#087f5b;font-size:10px;font-weight:800}.badge.pending{background:#fff4dc;color:#98620b}.badge.cancelled{background:#ffebea;color:#b42318}.badge.neutral{background:#eef2f5;color:#52616b}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input{max-width:300px}.toolbar select{max-width:210px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.product-photo{height:145px;background:#f1f5f2;display:grid;place-items:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.product-info{padding:12px}.product-info strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-meta{font-size:11px;color:var(--muted);margin:5px 0 10px}.product-actions{display:flex;gap:6px}.product-actions button{flex:1;padding:7px 6px;font-size:11px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.modal{display:none;position:fixed;inset:0;background:#071b16a8;z-index:30;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-box{background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;padding:23px;border-radius:19px;box-shadow:0 25px 80px #102b2640}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{margin:0;font-size:19px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.preview{width:120px;height:105px;object-fit:cover;border-radius:10px;background:#f0f3f1;margin-top:9px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.mobile-menu{display:none}
+@media(max-width:1150px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.main{padding:25px 22px}}
+@media(max-width:850px){.sidebar{position:sticky;top:0;width:100%;height:auto;padding:11px 13px;display:block}.sidebar .brand{padding:0 5px 9px;font-size:25px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}.nav a{white-space:nowrap;margin:0;padding:10px 12px;font-size:12px}.nav a.active{box-shadow:inset 0 -3px var(--lime)}.main{margin:0;padding:20px 14px 40px}.topbar{align-items:flex-start}.page-title h1{font-size:23px}.grid-main{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-wrap{height:235px}}
+@media(max-width:520px){.topbar{display:block}.top-actions{margin-top:12px;justify-content:space-between}.stats{gap:10px}.stat{padding:15px}.stat-value{font-size:23px}.stat-label{font-size:11px}.panel{padding:15px}.product-photo{height:125px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar>*{max-width:none!important;flex:1 1 100%}.user-chip{overflow:hidden;text-overflow:ellipsis;max-width:70%}}
 </style>
 </head>
 <body>
-<div id="loginScreen" class="login-screen">
-  <div class="logo">NEPZO.</div>
-  <h1>Admin login</h1>
-  <p class="muted">Sign in with your NEPZO administrator account.</p>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand">NEPZO<span>.</span></div><div class="eyebrow">Marketplace control center</div>
+  <h1>Welcome back</h1><p class="muted">Sign in to manage your NEPZO store.</p>
   <div id="loginMessage" class="notice hidden"></div>
-  <div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
+  <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-  <button id="loginButton" style="width:100%" onclick="signIn()">Sign in</button>
-  <p class="muted">Your Supabase project must have an authorized admin user and suitable Row Level Security policies.</p>
+  <button id="loginButton" style="width:100%" onclick="signIn()">Sign in to dashboard</button>
+  <p class="muted" style="margin-top:17px;font-size:11px">Access is controlled by your Supabase authentication and database security policies.</p>
+ </div>
 </div>
 
 <div id="app" class="hidden">
 <aside class="sidebar">
-  <div class="logo">NEPZO.</div>
-  <nav>
-    <a class="active" href="#overview">🏠 Overview</a>
-    <a href="#orders">📦 Orders</a>
-    <a href="#products">🛍️ Products</a>
-    <a href="#sellers">🏪 Sellers</a>
-    <a href="#customers">👥 Customers</a>
-    <a href="#delivery">🚚 Delivery</a>
-    <a href="#payments">💳 Payments</a>
-    <a href="#reports">📊 Reports</a>
-    <a href="#settings">⚙️ Settings</a>
-  </nav>
+ <div class="brand">NEPZO<span>.</span></div>
+ <div class="nav-label">Workspace</div>
+ <nav class="nav">
+  <a href="#overview" data-view="overview" class="active"><span class="nav-icon">⌂</span>Overview</a>
+  <a href="#products" data-view="products"><span class="nav-icon">▦</span>Products</a>
+  <a href="#photos" data-view="photos"><span class="nav-icon">▧</span>Photo library</a>
+  <a href="#orders" data-view="orders"><span class="nav-icon">▤</span>Orders</a>
+  <a href="#customers" data-view="customers"><span class="nav-icon">♙</span>Customers</a>
+ </nav>
+ <div class="sidebar-bottom">NEPZO Marketplace<br>Admin workspace · Kathmandu, Nepal</div>
 </aside>
-<main class="main" id="overview">
-  <div class="top">
-    <div><h1>Admin Dashboard</h1><p class="muted">Manage your NEPZO marketplace and product catalogue.</p></div>
-    <div><span id="adminEmail" class="muted"></span> <button class="secondary" onclick="signOut()">Sign out</button></div>
+<main class="main">
+ <header class="topbar">
+  <div class="page-title"><div class="eyebrow">NEPZO / MANAGEMENT</div><h1 id="pageHeading">Overview</h1><div class="muted" id="todayText">Your store at a glance</div></div>
+  <div class="top-actions"><span class="user-chip" id="adminEmail">Admin</span><button class="btn-light" onclick="refreshAll()">↻ Refresh</button><button class="btn-dark" onclick="signOut()">Sign out</button></div>
+ </header>
+ <div id="globalMessage" class="notice hidden"></div>
+
+ <section class="view active" id="view-overview">
+  <div class="stats">
+   <div class="stat"><div class="stat-top"><span class="stat-label">Products</span><span class="stat-icon">▦</span></div><div class="stat-value" id="statProducts">—</div><div class="stat-foot">Items in catalogue</div></div>
+   <div class="stat"><div class="stat-top"><span class="stat-label">Orders</span><span class="stat-icon">▤</span></div><div class="stat-value" id="statOrders">—</div><div class="stat-foot">Orders found in database</div></div>
+   <div class="stat"><div class="stat-top"><span class="stat-label">Customers</span><span class="stat-icon">♙</span></div><div class="stat-value" id="statCustomers">—</div><div class="stat-foot">Customer records found</div></div>
+   <div class="stat"><div class="stat-top"><span class="stat-label">Sales total</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statSales">—</div><div class="stat-foot">Calculated from available order totals</div></div>
   </div>
-  <div id="appMessage" class="notice hidden"></div>
-  <section class="cards">
-    <div class="card"><h3>Products in database</h3><div class="number green-text" id="productCount">—</div><p class="muted">Supabase product records</p></div>
-    <div class="card"><h3>Categories</h3><div class="number" id="categoryCount">—</div><p class="muted">Available categories</p></div>
-    <div class="card"><h3>Storage</h3><div class="number" style="font-size:18px">Product images</div><p class="muted">Supabase Storage bucket</p></div>
-    <div class="card"><h3>Store status</h3><div class="number" style="font-size:18px">Connected</div><p class="muted">Admin session active</p></div>
-  </section>
-  <section class="panels">
-    <div class="panel" id="orders"><h2>Recent Orders</h2><p class="muted">Order management is not connected in this admin file yet.</p></div>
-    <div class="panel" id="sellers"><h2>Seller Management</h2><p class="muted">Seller management setup is pending.</p></div>
-  </section>
-  <section class="panel" id="products" style="margin-top:18px">
-    <div class="top"><div><h2>Product Management</h2><p class="muted">Add products, edit names and prices, replace photos, or remove database products.</p></div><button onclick="openProductModal()">＋ Add Product</button></div>
-    <div class="notice">This manager edits records in your Supabase <b>products</b> table. Products hard-coded in the customer page's starter catalogue must first be added to Supabase before they can be edited here.</div>
-    <div class="product-tools"><input id="productSearch" placeholder="Search product name..." oninput="renderProductTable()"><select id="categoryFilter" onchange="renderProductTable()" style="max-width:240px"><option value="">All categories</option></select><button class="secondary" onclick="loadDashboard()">↻ Refresh</button></div>
-    <div class="product-table-wrap"><table class="product-table"><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading products...</td></tr></tbody></table></div>
-  </section>
-  <section class="panel" id="customers" style="margin-top:18px"><h2>Customer Management</h2><p class="muted">Customer records are not connected in this admin file yet.</p></section>
-  <section class="panel" id="delivery" style="margin-top:18px"><h2>Delivery Management</h2><p class="muted">Delivery partner and shipment management is not connected yet.</p></section>
-  <section class="panel" id="payments" style="margin-top:18px"><h2>Payments & Commissions</h2><p class="muted">Payment and commission management is not connected yet.</p></section>
-  <section class="panel" id="reports" style="margin-top:18px"><h2>Reports & Analytics</h2><p class="muted">Sales reporting will be connected when orders are stored in Supabase.</p></section>
-  <section class="panel" id="settings" style="margin-top:18px"><h2>Settings</h2><p class="muted">Product image uploads use the public Supabase Storage bucket named <b>product-images</b>.</p></section>
+  <div class="grid-main">
+   <div class="panel"><div class="panel-head"><div><h3>Sales overview</h3><div class="muted">Monthly totals from your orders table</div></div><span class="badge">Last 6 months</span></div><div class="chart-wrap"><canvas id="salesChart"></canvas></div><div id="salesChartNote" class="muted"></div></div>
+   <div class="panel"><div class="panel-head"><div><h3>Order status</h3><div class="muted">Current order distribution</div></div></div><div class="chart-wrap"><canvas id="statusChart"></canvas></div><div id="ordersNote" class="muted"></div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>Recent orders</h3><button class="btn-light btn-small" onclick="showView('orders')">View all orders →</button></div></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody id="recentOrderRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="view-products">
+  <div class="section-head"><div><h2>Product catalogue</h2><p class="muted">Add, edit, price, stock and organize products.</p></div><button onclick="openProductModal()">＋ Add product</button></div>
+  <div class="notice warn">This manager edits records in the Supabase <b>products</b> table. The starter products hard-coded only in your storefront HTML are not automatically editable here until migrated into this table.</div>
+  <div class="toolbar"><input id="productSearch" placeholder="Search products…" oninput="renderProducts()"><select id="productCategoryFilter" onchange="renderProducts()"><option value="">All categories</option></select><button class="btn-light" onclick="loadProducts()">Reload products</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+ </section>
+
+ <section class="view" id="view-photos">
+  <div class="section-head"><div><h2>Product photo library</h2><p class="muted">Visual catalogue of product images stored on your products.</p></div><button onclick="openProductModal()">＋ Add product photo</button></div>
+  <div class="toolbar"><input id="photoSearch" placeholder="Find a product photo…" oninput="renderPhotos()"><select id="photoCategoryFilter" onchange="renderPhotos()"><option value="">All categories</option></select></div>
+  <div id="photoGrid" class="product-grid"><div class="empty">Loading photo library…</div></div>
+  <div class="notice">Image uploads use your Supabase Storage bucket named <b>product-images</b>. The bucket must be public for storefront image URLs to display. Upload permissions should be restricted to authorized admins.</div>
+ </section>
+
+ <section class="view" id="view-orders">
+  <div class="section-head"><div><h2>Order tracking</h2><p class="muted">Review orders and update their fulfilment status.</p></div><button class="btn-light" onclick="loadOrders()">Reload orders</button></div>
+  <div id="ordersMessage" class="notice hidden"></div>
+  <div class="toolbar"><input id="orderSearch" placeholder="Search order or customer…" oninput="renderOrders()"><select id="orderStatusFilter" onchange="renderOrders()"><option value="">All statuses</option><option>pending</option><option>processing</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Order date</th><th>Update status</th></tr></thead><tbody id="orderRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div>
+  <p class="muted">Order table detected automatically as <b>orders</b>. Status updates are enabled only if a status column is present and your Supabase policies allow updates.</p>
+ </section>
+
+ <section class="view" id="view-customers">
+  <div class="section-head"><div><h2>Customer management</h2><p class="muted">View customer records available to your admin database role.</p></div><button class="btn-light" onclick="loadCustomers()">Reload customers</button></div>
+  <div id="customersMessage" class="notice hidden"></div>
+  <div class="toolbar"><input id="customerSearch" placeholder="Search customer, email or phone…" oninput="renderCustomers()"></div>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody id="customerRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+  <p class="muted">This view reads a public <b>customers</b> table if it exists. Supabase Auth user records are not exposed through this browser dashboard.</p>
+ </section>
 </main>
 </div>
 
-<div class="modal" id="productModal">
- <div class="modal-box">
-  <div class="top"><h2 id="modalTitle">Add product</h2><button class="secondary" onclick="closeProductModal()">✕</button></div>
-  <div id="formMessage" class="notice hidden"></div>
-  <form id="productForm" onsubmit="saveProduct(event)">
-   <input type="hidden" id="productId">
-   <div class="form-grid">
-    <div class="field full"><label for="productName">Product name *</label><input id="productName" required maxlength="150" placeholder="e.g. Fresh Red Apples"></div>
-    <div class="field"><label for="productPrice">Price (NPR) *</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="120"></div>
-    <div class="field"><label for="productStock">Stock quantity</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
-    <div class="field full"><label for="productCategory">Category *</label><select id="productCategory" required><option value="">Choose category</option></select></div>
-    <div class="field full"><label for="productDescription">Description</label><textarea id="productDescription" rows="3" placeholder="Product details (optional)"></textarea></div>
-    <div class="field full"><label for="productImageFile">Upload product photo</label><input id="productImageFile" type="file" accept="image/png,image/jpeg,image/webp"><small class="muted">JPG, PNG or WebP. Upload requires a public Supabase Storage bucket named product-images.</small><img id="imagePreview" class="preview hidden" alt="Product preview"></div>
-    <div class="field full"><label for="productImageUrl">Or paste image URL</label><input id="productImageUrl" type="url" placeholder="https://example.com/product-photo.jpg"></div>
-   </div>
-   <div class="modal-actions"><button type="button" class="secondary" onclick="closeProductModal()">Cancel</button><button id="saveButton" type="submit">Save product</button></div>
-  </form>
- </div>
-</div>
+<div class="modal" id="productModal"><div class="modal-box">
+ <div class="modal-head"><h2 id="modalTitle">Add product</h2><button class="btn-light" onclick="closeProductModal()">✕</button></div>
+ <div id="formMessage" class="notice hidden"></div>
+ <form id="productForm" onsubmit="saveProduct(event)">
+  <input type="hidden" id="productId">
+  <div class="form-grid">
+   <div class="field full"><label>Product name *</label><input id="productName" required maxlength="150" placeholder="e.g. Fresh Red Apples"></div>
+   <div class="field"><label>Price (NPR) *</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
+   <div class="field"><label>Stock quantity</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
+   <div class="field full"><label>Category *</label><select id="productCategory" required><option value="">Choose category</option></select></div>
+   <div class="field full"><label>Description</label><textarea id="productDescription" rows="3" placeholder="Product details (optional)"></textarea></div>
+   <div class="field full"><label>Upload photo (JPG, PNG or WebP; max 5 MB)</label><input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="imagePreview" class="preview hidden" alt="Product preview"></div>
+   <div class="field full"><label>Or paste image URL</label><input id="productImageUrl" type="url" placeholder="https://…"></div>
+  </div>
+  <div class="modal-actions"><button type="button" class="btn-light" onclick="closeProductModal()">Cancel</button><button id="saveButton" type="submit">Save product</button></div>
+ </form>
+</div></div>
 
 <script>
 const SUPABASE_URL="https://cxstasphtdbxsuccmtzi.supabase.co";
 const SUPABASE_KEY="sb_publishable_vMDpnglveAxIvlRSTuePjg_mFj87Eg0";
 const STORAGE_BUCKET="product-images";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let products=[],categories=[],currentUser=null,editingProduct=null;
+let currentUser=null,products=[],categories=[],orders=[],customers=[],salesChart=null,statusChart=null,editingProduct=null,orderTableAvailable=false,customerTableAvailable=false;
 const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-IN");
-function showMessage(id,msg,type="notice"){const node=$(id);node.textContent=msg;node.className="notice "+(type==="error"?"error":type==="success"?"success":"");node.classList.remove("hidden");}
-function hideMessage(id){$(id).classList.add("hidden");}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function checkSession(){
- const {data:{session},error}=await db.auth.getSession();
- if(error){showMessage("loginMessage",error.message,"error");return;}
- if(session){currentUser=session.user;showApp();}else{$("loginScreen").classList.remove("hidden");$("app").classList.add("hidden");}
-}
-async function signIn(){
- const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- if(!email||!password){showMessage("loginMessage","Enter your admin email and password.","error");return;}
- $("loginButton").disabled=true;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- $("loginButton").disabled=false;
- if(error){showMessage("loginMessage",error.message,"error");return;}
- currentUser=data.user;showApp();
-}
-async function signOut(){await db.auth.signOut();currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
-function showApp(){
- $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
- $("adminEmail").textContent=currentUser?.email||"";
- loadDashboard();
-}
-async function loadDashboard(){
- showMessage("appMessage","Loading products and categories...");
- try{
-  const [pr,cr]=await Promise.all([
-   db.from("products").select("id,name,description,price_npr,stock_quantity,image_url,category_id").order("id",{ascending:false}),
-   db.from("categories").select("id,name").order("name")
-  ]);
-  if(pr.error)throw pr.error;if(cr.error)throw cr.error;
-  products=pr.data||[];categories=cr.data||[];
-  $("productCount").textContent=products.length;$("categoryCount").textContent=categories.length;
-  fillCategoryControls();renderProductTable();hideMessage("appMessage");
- }catch(err){showMessage("appMessage","Could not load database records: "+err.message,"error");$("productRows").innerHTML='<tr><td colspan="6">Unable to load products. Check your Supabase table permissions and RLS policies.</td></tr>';}
-}
-function fillCategoryControls(){
- const filter=$("categoryFilter"),form=$("productCategory");
- const oldFilter=filter.value,oldForm=form.value;
- filter.innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
- form.innerHTML='<option value="">Choose category</option>'+categories.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("");
- filter.value=oldFilter;form.value=oldForm;
-}
-function renderProductTable(){
- const q=$("productSearch").value.toLowerCase().trim(),cat=$("categoryFilter").value;
- const rows=products.filter(p=>(!cat||String(p.category_id)===cat)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));
- $("productRows").innerHTML=rows.length?rows.map(p=>{
-  const category=categories.find(c=>String(c.id)===String(p.category_id))?.name||"Unassigned";
-  return `<tr><td><img class="thumb" src="${escapeHtml(p.image_url||"https://placehold.co/100x90/eaf7ec/14784d?text=NEPZO")}" alt="" onerror="this.src='https://placehold.co/100x90/eaf7ec/14784d?text=Photo'"></td><td><b>${escapeHtml(p.name)}</b></td><td>${escapeHtml(category)}</td><td>${money(p.price_npr)}</td><td>${Number(p.stock_quantity||0)}</td><td><div class="actions"><button onclick="editProduct('${escapeHtml(p.id)}')">Edit</button><button class="danger" onclick="deleteProduct('${escapeHtml(p.id)}')">Delete</button></div></td></tr>`;
- }).join(""):'<tr><td colspan="6">No matching products found.</td></tr>';
-}
-function openProductModal(){
- editingProduct=null;$("productForm").reset();$("productId").value="";$("productStock").value="0";
- $("modalTitle").textContent="Add product";$("saveButton").textContent="Save product";
- $("imagePreview").classList.add("hidden");hideMessage("formMessage");$("productModal").classList.add("open");
-}
-function closeProductModal(){$("productModal").classList.remove("open");}
-function editProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- editingProduct=p;$("productId").value=p.id;$("productName").value=p.name||"";
- $("productPrice").value=p.price_npr??"";$("productStock").value=p.stock_quantity??0;
- $("productCategory").value=p.category_id??"";$("productDescription").value=p.description||"";
- $("productImageUrl").value=p.image_url||"";$("productImageFile").value="";
- if(p.image_url){$("imagePreview").src=p.image_url;$("imagePreview").classList.remove("hidden");}else{$("imagePreview").classList.add("hidden");}
- $("modalTitle").textContent="Edit product";$("saveButton").textContent="Update product";hideMessage("formMessage");$("productModal").classList.add("open");
-}
-$("productImageFile").addEventListener("change",()=>{
- const file=$("productImageFile").files[0];if(!file)return;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){showMessage("formMessage","Choose a JPG, PNG or WebP image.","error");$("productImageFile").value="";return;}
- if(file.size>5*1024*1024){showMessage("formMessage","Image must be 5 MB or smaller.","error");$("productImageFile").value="";return;}
- $("imagePreview").src=URL.createObjectURL(file);$("imagePreview").classList.remove("hidden");
-});
-async function uploadProductImage(file){
- const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
- const path=`products/${Date.now()}-${crypto.randomUUID()}.${ext}`;
- const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
- if(error)throw new Error("Image upload failed: "+error.message+" (check that the public product-images bucket exists and upload policy is set).");
- const {data}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
- return data.publicUrl;
-}
-async function saveProduct(event){
- event.preventDefault();
- const name=$("productName").value.trim(),price=Number($("productPrice").value),stock=Number($("productStock").value||0),categoryId=$("productCategory").value;
- if(!name||!categoryId||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){showMessage("formMessage","Enter a valid name, category, price and stock quantity.","error");return;}
- const button=$("saveButton");button.disabled=true;button.textContent="Saving...";
- try{
-  let imageUrl=$("productImageUrl").value.trim()||(editingProduct?.image_url||"");
-  const file=$("productImageFile").files[0];if(file)imageUrl=await uploadProductImage(file);
-  const payload={name,description:$("productDescription").value.trim(),price_npr:price,stock_quantity:stock,category_id:categoryId,image_url:imageUrl||null};
-  let result;
-  if(editingProduct)result=await db.from("products").update(payload).eq("id",editingProduct.id);
-  else result=await db.from("products").insert(payload);
-  if(result.error)throw result.error;
-  closeProductModal();showMessage("appMessage",editingProduct?"Product updated successfully.":"Product added successfully.","success");await loadDashboard();
- }catch(err){showMessage("formMessage",err.message,"error");}
- finally{button.disabled=false;button.textContent=editingProduct?"Update product":"Save product";}
-}
-async function deleteProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p||!confirm(`Delete "${p.name}" from the database? This cannot be undone.`))return;
- const {error}=await db.from("products").delete().eq("id",p.id);
- if(error){showMessage("appMessage","Delete failed: "+error.message,"error");return;}
- showMessage("appMessage","Product deleted.","success");await loadDashboard();
-}
-db.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!currentUser){currentUser=session.user;showApp();}else if(!session&&currentUser){currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");}});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function msg(id,text,type="info"){const el=$(id);el.textContent=text;el.className="notice "+(type==="error"?"error":type==="success"?"success":type==="warn"?"warn":"");el.classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function pick(o,keys,fallback="—"){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return fallback}
+function orderTotal(o){return Number(pick(o,["total_amount","total_npr","grand_total","amount","total","total_price"],0))||0}
+function orderDate(o){return pick(o,["created_at","order_date","date","createdAt"],null)}
+function orderStatus(o){return String(pick(o,["status","order_status","payment_status"],"pending")).toLowerCase()}
+function customerName(o){return pick(o,["customer_name","full_name","name","user_name","email"],"Customer")}
+function customerEmail(o){return pick(o,["customer_email","email"],"—")}
+function customerPhone(o){return pick(o,["phone","phone_number","mobile"],"—")}
+async function checkSession(){const {data:{session},error}=await db.auth.getSession();if(error){msg("loginMessage",error.message,"error");return}if(session){currentUser=session.user;showApp()}else{$("loginScreen").classList.remove("hidden")}}
+async function signIn(){const email=$("loginEmail").value.trim(),password=$("loginPassword").value;if(!email||!password){msg("loginMessage","Enter your email and password.","error");return}$("loginButton").disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$("loginButton").disabled=false;if(error){msg("loginMessage",error.message,"error");return}currentUser=data.user;showApp()}
+async function signOut(){await db.auth.signOut();currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden")}
+function showApp(){$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");$("adminEmail").textContent=currentUser?.email||"Admin";$("todayText").textContent=new Date().toLocaleDateString("en-NP",{weekday:"long",year:"numeric",month:"long",day:"numeric"});refreshAll()}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.view===name));const titles={overview:"Overview",products:"Product catalogue",photos:"Photo library",orders:"Order tracking",customers:"Customer management"};$("pageHeading").textContent=titles[name]||"Overview";location.hash=name}
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showView(a.dataset.view)}));
+async function refreshAll(){msg("globalMessage","Refreshing your dashboard…");await Promise.all([loadProducts(),loadOrders(),loadCustomers()]);updateOverview();hide("globalMessage")}
+async function loadProducts(){try{const [pr,cr]=await Promise.all([db.from("products").select("id,name,description,price_npr,stock_quantity,image_url,category_id").order("id",{ascending:false}),db.from("categories").select("id,name").order("name")]);if(pr.error)throw pr.error;if(cr.error)throw cr.error;products=pr.data||[];categories=cr.data||[];fillCategoryControls();renderProducts();renderPhotos();$("statProducts").textContent=products.length}catch(e){$("productRows").innerHTML=`<tr><td colspan="6">Unable to load products: ${esc(e.message)}</td></tr>`;msg("globalMessage","Products could not load. Check the products/categories table names and Supabase RLS policies: "+e.message,"error")}}
+function fillCategoryControls(){for(const id of ["productCategoryFilter","photoCategoryFilter","productCategory"]){const el=$(id),old=el.value,first=id==="productCategory"?"<option value=''>Choose category</option>":"<option value=''>All categories</option>";el.innerHTML=first+categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");el.value=old}}
+function categoryName(p){return categories.find(c=>String(c.id)===String(p.category_id))?.name||"Unassigned"}
+function renderProducts(){const q=($("productSearch").value||"").toLowerCase(),cat=$("productCategoryFilter").value;const list=products.filter(p=>(!cat||String(p.category_id)===cat)&&(`${p.name} ${p.description||""}`).toLowerCase().includes(q));$("productRows").innerHTML=list.length?list.map(p=>`<tr><td><img class="thumb" style="width:48px;height:44px;object-fit:cover;border-radius:8px" src="${esc(p.image_url||"https://placehold.co/100x90/eaf7ec/14784d?text=NEPZO")}" onerror="this.src='https://placehold.co/100x90/eaf7ec/14784d?text=Photo'"></td><td><b>${esc(p.name)}</b></td><td>${esc(categoryName(p))}</td><td>${money(p.price_npr)}</td><td>${Number(p.stock_quantity||0)}</td><td><button class="btn-small" onclick="editProduct('${esc(p.id)}')">Edit</button> <button class="btn-danger btn-small" onclick="deleteProduct('${esc(p.id)}')">Delete</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No matching products found.</td></tr>'}
+function renderPhotos(){const q=($("photoSearch").value||"").toLowerCase(),cat=$("photoCategoryFilter").value;const list=products.filter(p=>(!cat||String(p.category_id)===cat)&&(`${p.name} ${categoryName(p)}`).toLowerCase().includes(q));$("photoGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-photo"><img src="${esc(p.image_url||"https://placehold.co/300x220/eaf7ec/14784d?text=Add+photo")}" alt="${esc(p.name)}" onerror="this.src='https://placehold.co/300x220/eaf7ec/14784d?text=Photo+unavailable'"></div><div class="product-info"><strong>${esc(p.name)}</strong><div class="product-meta">${esc(categoryName(p))} · ${money(p.price_npr)}</div><div class="product-actions"><button class="btn-light" onclick="editProduct('${esc(p.id)}')">Change photo</button></div></div></article>`).join(""):'<div class="empty">No products found.</div>'}
+function openProductModal(){editingProduct=null;$("productForm").reset();$("productStock").value=0;$("productId").value="";$("modalTitle").textContent="Add product";$("saveButton").textContent="Save product";$("imagePreview").classList.add("hidden");hide("formMessage");$("productModal").classList.add("open")}
+function closeProductModal(){$("productModal").classList.remove("open")}
+function editProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;editingProduct=p;$("productId").value=p.id;$("productName").value=p.name||"";$("productPrice").value=p.price_npr??"";$("productStock").value=p.stock_quantity??0;$("productCategory").value=p.category_id??"";$("productDescription").value=p.description||"";$("productImageUrl").value=p.image_url||"";$("productImageFile").value="";if(p.image_url){$("imagePreview").src=p.image_url;$("imagePreview").classList.remove("hidden")}else $("imagePreview").classList.add("hidden");$("modalTitle").textContent="Edit product";$("saveButton").textContent="Update product";hide("formMessage");$("productModal").classList.add("open")}
+$("productImageFile").addEventListener("change",()=>{const f=$("productImageFile").files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){msg("formMessage","Choose JPG, PNG or WebP image up to 5 MB.","error");$("productImageFile").value="";return}$("imagePreview").src=URL.createObjectURL(f);$("imagePreview").classList.remove("hidden")});
+async function uploadImage(file){const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=`products/${Date.now()}-${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(error)throw new Error("Photo upload failed: "+error.message+". Confirm the public product-images bucket and authenticated upload policy.");return db.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl}
+async function saveProduct(e){e.preventDefault();const name=$("productName").value.trim(),price=Number($("productPrice").value),stock=Number($("productStock").value||0),categoryId=$("productCategory").value;if(!name||!categoryId||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){msg("formMessage","Enter a name, category, valid price and stock quantity.","error");return}const b=$("saveButton");b.disabled=true;b.textContent="Saving…";try{let imageUrl=$("productImageUrl").value.trim()||(editingProduct?.image_url||"");const file=$("productImageFile").files[0];if(file)imageUrl=await uploadImage(file);const payload={name,description:$("productDescription").value.trim(),price_npr:price,stock_quantity:stock,category_id:categoryId,image_url:imageUrl||null};const res=editingProduct?await db.from("products").update(payload).eq("id",editingProduct.id):await db.from("products").insert(payload);if(res.error)throw res.error;const wasEdit=!!editingProduct;closeProductModal();msg("globalMessage",wasEdit?"Product updated.":"Product added.","success");await loadProducts();updateOverview()}catch(err){msg("formMessage",err.message,"error")}finally{b.disabled=false;b.textContent=editingProduct?"Update product":"Save product"}}
+async function deleteProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p||!confirm(`Delete "${p.name}"? This removes its database record.`))return;const {error}=await db.from("products").delete().eq("id",p.id);if(error){msg("globalMessage","Delete failed: "+error.message,"error");return}await loadProducts();updateOverview();msg("globalMessage","Product deleted.","success")}
+async function loadOrders(){try{const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(500);if(error)throw error;orders=data||[];orderTableAvailable=true;renderOrders()}catch(e){orders=[];orderTableAvailable=false;$("orderRows").innerHTML=`<tr><td colspan="6" class="empty">Orders are not available: ${esc(e.message)}. Confirm the table is named orders and your admin role can read it.</td></tr>`;msg("ordersMessage","Order tracking needs a readable Supabase orders table. No order data has been changed.","warn")}updateOverview()}
+function renderOrders(){const q=($("orderSearch").value||"").toLowerCase(),s=$("orderStatusFilter").value.toLowerCase();const list=orders.filter(o=>{const str=JSON.stringify(o).toLowerCase();return(!q||str.includes(q))&&(!s||orderStatus(o)===s)});$("orderRows").innerHTML=list.length?list.map(o=>{const id=pick(o,["id","order_id","order_number"],"—"),status=orderStatus(o),date=orderDate(o);const statusCol=o.status!==undefined?"status":o.order_status!==undefined?"order_status":null;return `<tr><td><b>${esc(String(id).slice(0,22))}</b></td><td>${esc(customerName(o))}</td><td>${money(orderTotal(o))}</td><td><span class="badge ${status==="pending"?"pending":status==="cancelled"?"cancelled":""}">${esc(status)}</span></td><td>${date?new Date(date).toLocaleDateString():"—"}</td><td>${statusCol?`<select style="min-width:125px;padding:7px" onchange="updateOrderStatus('${esc(id)}','${statusCol}',this.value)"><option value="${esc(status)}">${esc(status)}</option>${["pending","confirmed","processing","shipped","delivered","cancelled"].filter(x=>x!==status).map(x=>`<option value="${x}">${x}</option>`).join("")}</select>`:"<span class='muted'>No status field</span>"}</td></tr>`}).join(""):'<tr><td colspan="6" class="empty">No matching orders.</td></tr>'}
+async function updateOrderStatus(id,column,value){if(!confirm(`Change order ${id} status to ${value}?`)){renderOrders();return}const idCol=orders.some(o=>String(o.id)===String(id))?"id":orders.some(o=>String(o.order_id)===String(id))?"order_id":"order_number";const {error}=await db.from("orders").update({[column]:value}).eq(idCol,id);if(error){msg("ordersMessage","Could not update status: "+error.message,"error");await loadOrders();return}msg("ordersMessage","Order status updated.","success");await loadOrders()}
+async function loadCustomers(){let result=await db.from("customers").select("*").limit(1000);if(result.error){customers=[];customerTableAvailable=false;$("customerRows").innerHTML=`<tr><td colspan="4" class="empty">Customer table not available: ${esc(result.error.message)}.</td></tr>`;msg("customersMessage","Customer list requires a readable public customers table. Auth user accounts are private and are not queried from the browser.","warn")}else{customers=result.data||[];customerTableAvailable=true;renderCustomers()}updateOverview()}
+function renderCustomers(){const q=($("customerSearch").value||"").toLowerCase();const list=customers.filter(c=>JSON.stringify(c).toLowerCase().includes(q));$("customerRows").innerHTML=list.length?list.map(c=>`<tr><td><b>${esc(pick(c,["full_name","name","customer_name","display_name"],"Customer"))}</b></td><td>${esc(pick(c,["email","customer_email"]))}</td><td>${esc(pick(c,["phone","phone_number","mobile"]))}</td><td>${esc(pick(c,["created_at","joined_at"],"—")==="—"?"—":new Date(pick(c,["created_at","joined_at"])).toLocaleDateString())}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No customers found.</td></tr>'}
+function updateOverview(){$("statProducts").textContent=products.length;$("statOrders").textContent=orderTableAvailable?orders.length:"—";$("statCustomers").textContent=customerTableAvailable?customers.length:"—";const total=orders.reduce((a,o)=>a+orderTotal(o),0);$("statSales").textContent=orderTableAvailable?money(total):"—";renderCharts();const recent=[...orders].sort((a,b)=>new Date(orderDate(b)||0)-new Date(orderDate(a)||0)).slice(0,6);$("recentOrderRows").innerHTML=recent.length?recent.map(o=>`<tr><td>${esc(String(pick(o,["id","order_id","order_number"],"—")).slice(0,20))}</td><td>${esc(customerName(o))}</td><td>${money(orderTotal(o))}</td><td><span class="badge">${esc(orderStatus(o))}</span></td><td>${orderDate(o)?new Date(orderDate(o)).toLocaleDateString():"—"}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No order records available yet.</td></tr>'}
+function renderCharts(){if(typeof Chart==="undefined"){$("salesChartNote").textContent="Chart library did not load. Check your internet connection.";return}const now=new Date(),labels=[],values=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);labels.push(d.toLocaleDateString("en",{month:"short"}));values.push(orders.filter(o=>{const dt=orderDate(o);if(!dt)return false;const x=new Date(dt);return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()}).reduce((a,o)=>a+orderTotal(o),0))}if(salesChart)salesChart.destroy();salesChart=new Chart($("salesChart"),{type:"line",data:{labels,datasets:[{label:"Sales (NPR)",data:values,borderColor:"#087f5b",backgroundColor:"rgba(8,127,91,.12)",fill:true,tension:.38,borderWidth:3,pointRadius:4,pointBackgroundColor:"#087f5b"}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"Rs. "+Number(c.raw).toLocaleString("en-IN")}}},scales:{y:{beginAtZero:true,grid:{color:"#edf2ef"},ticks:{callback:v=>"Rs "+Number(v).toLocaleString("en-IN")}},x:{grid:{display:false}}}}});const counts={pending:0,processing:0,confirmed:0,shipped:0,delivered:0,cancelled:0};orders.forEach(o=>{const s=orderStatus(o);counts[s]=(counts[s]||0)+1});const statusLabels=Object.keys(counts).filter(k=>counts[k]>0);if(statusChart)statusChart.destroy();statusChart=new Chart($("statusChart"),{type:"doughnut",data:{labels:statusLabels.length?statusLabels:["No orders"],datasets:[{data:statusLabels.length?statusLabels.map(k=>counts[k]):[1],backgroundColor:["#e7b64b","#087f5b","#4a9b7a","#5793b9","#9bcf70","#d16c61"],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"68%",plugins:{legend:{position:"bottom",labels:{boxWidth:9,usePointStyle:true,font:{size:10}}}}}});$("salesChartNote").textContent=orderTableAvailable?"Based on order totals and dates returned by Supabase.":"Sales chart will populate when a readable orders table is connected.";$("ordersNote").textContent=orderTableAvailable?`${orders.length} order records loaded.`:"No readable order data yet."}
+db.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!currentUser){currentUser=session.user;showApp()}else if(!session&&currentUser){currentUser=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden")}});
 checkSession();
 </script>
 </body>
